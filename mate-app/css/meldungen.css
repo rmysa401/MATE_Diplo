@@ -1,0 +1,21 @@
+/*meldungen.css*/
+
+/* Roboter-Meldung */
+.meldung [hidden] { display: none !important; }
+
+.meldung { display: flex; align-items: center; gap: 18px; background: #daedfb; border-radius: 20px; padding: 20px; margin: 18px 0; }
+.meldung strong { display: block; font-size: 24px; line-height: 1.2; color: #003770; }
+.meldung p { margin: 6px 0 0; font-size: 15px; }
+.meldung progress { width: 100%; height: 8px; accent-color: #003770; margin-top: 10px; }
+.gesicht { width: 100px; height: 100px; flex-shrink: 0; }
+.gesicht .symbol { color: #008c99; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.gesicht .warning { color: #ffbb3d; }
+.gesicht .error { color: #ff4163; }
+.gesicht .love { color: #ff4393; }
+.gesicht .success { color: #77e73f; }
+.gesicht .voice { stroke: #74ef30; }
+
+@media (max-width: 620px) {
+  .meldung { padding: 16px; gap: 12px; }
+  .gesicht { width: 80px; height: 80px; }
+}

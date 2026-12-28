@@ -1,0 +1,216 @@
+<!-- kurs_finder.html -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MATE - Kurs Finder</title>
+    <link rel="stylesheet" href="css/stil.css">
+    <link rel="stylesheet" href="css/bericht.css">
+    <link rel="stylesheet" href="css/meldungen.css">
+    <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body class="kurs-finder-page">
+    <div class="app-container">
+        <main class="app-content">
+            <div class="top-back-bar">
+                <a href="index.html" class="back-home-link">
+                    <i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite
+                </a>
+            </div>
+
+            <h1>Kurs-Finder</h1>
+
+            <!-- Roboter Meldung -->
+            <div id="meldung" class="meldung">
+                <svg class="gesicht" viewBox="0 0 100 100" role="img" aria-label="MATE Roboter">
+                    <image width="100" height="100" href="images/robot.png"/>
+                    <g class="symbol" transform="translate(2.5 0)">
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="bereit">
+                                <g class="eyes" fill="currentColor" stroke="none">
+                                    <circle cx="39" cy="49" r="1.6"/>
+                                    <circle cx="61" cy="49" r="1.6"/>
+                                </g>
+                                <path d="M41 59 Q50 66 59 59"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="happy">
+                                <g class="eyes">
+                                    <path d="M35 49 Q39 44 43 49 M57 49 Q61 44 65 49"/>
+                                </g>
+                                <path fill="currentColor" stroke="none" d="M39 55 L61 55 Q60 67 50 67 Q40 67 39 55"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="download">
+                                <g class="arrow">
+                                    <path d="M50 42V58 M44 53L50 59L56 53"/>
+                                </g>
+                                <path d="M39 61V65H61V61"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="upload">
+                                <g class="up">
+                                    <path d="M50 60V44 M44 49L50 43L56 49"/>
+                                </g>
+                                <path d="M39 61V65H61V61"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="email" class="envelope">
+                                <rect x="35" y="44" width="30" height="21" rx="2"/>
+                                <path d="M36 46L50 56L64 46"/>
+                            </g>
+                        </g>
+                        <g data-icon="laden" class="loading-dots" fill="currentColor" stroke="none">
+                            <circle cx="42" cy="54" r="2.3"/>
+                            <circle cx="50" cy="54" r="2.3"/>
+                            <circle cx="58" cy="54" r="2.3"/>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="warnung" class="warning" transform="translate(10 10.8) scale(.8)">
+                                <path fill="currentColor" stroke="none" d="M50 40L66 66H34Z"/>
+                                <path stroke="#fff" d="M50 49V57"/>
+                                <circle fill="#fff" stroke="none" cx="50" cy="61" r="1.2"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="erfolg">
+                                <path class="success" d="M37 54L46 63L64 45"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="fehler" class="error">
+                                <circle cx="50" cy="54" r="13"/>
+                                <path d="M45 49L55 59 M55 49L45 59"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="herz" class="love">
+                                <path d="M50 65C24 48 41 36 50 47C59 36 76 48 50 65Z"/>
+                            </g>
+                        </g>
+                        <g transform="translate(7 7.56) scale(.86)">
+                            <g data-icon="sprache" class="voice">
+                                <path d="M34 51V57"/>
+                                <path d="M38 47V61"/>
+                                <path d="M42 44V64"/>
+                                <path d="M46 48V60"/>
+                                <path d="M50 42V66"/>
+                                <path d="M54 46V62"/>
+                                <path d="M58 44V64"/>
+                                <path d="M62 48V60"/>
+                                <path d="M66 51V57"/>
+                            </g>
+                        </g>
+                    </g>
+                </svg>
+
+                <div>
+                    <strong id="meldung-titel"></strong>
+                    <p id="meldung-text"></p>
+                    <progress id="meldung-fortschritt" max="100" value="0" hidden></progress>
+                </div>
+            </div>
+
+            <!-- Start -->
+            <section id="start">
+                <p>Es gibt keine richtigen oder falschen Antworten. Das Quiz bietet Orientierung und bewertet keine berufliche Eignung.</p>
+                <button id="los">passenden Kurs finden</button>
+            </section>
+
+            <!-- Quiz -->
+            <section id="quiz" hidden>
+                <p id="schritt"></p>
+                <h2 id="frage"></h2>
+                <div id="antworten"></div>
+
+                <div class="navigation">
+                    <button id="zurueck" class="hell">Zurück</button>
+                    <button id="weiter">Weiter</button>
+                </div>
+            </section>
+
+            <!-- Ergebnis -->
+            <section id="ergebnis" hidden>
+                <h2>Deine Interessen</h2>
+                <div id="profil"></div>
+
+                <h2>Unsere Empfehlungen</h2>
+                <div id="kurse"></div>
+
+                <p class="demo">
+                    Die Prozentwerte zeigen, wie gut ein Angebot zu deinen Antworten passt.
+                </p>
+
+                <button id="neu" class="hell">Quiz erneut starten</button>
+            </section>
+
+            <!-- MATE KI-Chat -->
+            <button id="chatbot-toggle" class="chatbot-toggle" aria-label="MATE AI öffnen">
+                <img src="images/D1_farbig.svg" alt="">
+                <span class="chatbot-online"></span>
+            </button>
+
+            <aside id="chatbot-panel" class="chatbot-panel" aria-label="MATE KI-Chat" hidden>
+                <div class="chatbot-header">
+                    <img id="chatbot-kopfbild" src="images/D1_farbig.svg" alt="">
+
+                    <div class="chatbot-header-info">
+                        <strong>MATE AI</strong>
+                        <span id="chatbot-status">Online</span>
+                    </div>
+
+                    <button id="chatbot-close" class="chatbot-close" aria-label="Chat schließen">
+                        &times;
+                    </button>
+                </div>
+
+                <div id="chatbot-messages" class="chatbot-messages" aria-live="polite">
+                    <div class="chatbot-message bot-message">
+                        Hallo! 👋 Ich bin deine MATE AI.
+                        <br><br>
+                        Ich helfe dir gerne bei Fragen zu BFI-Kursen,
+                        Ausbildungen und Bildungsangeboten.
+                        <br><br>
+                        Was möchtest du wissen?
+                    </div>
+                </div>
+
+                <div class="chatbot-input-area">
+                    <form id="chatbot-form">
+                        <input
+                            type="text"
+                            id="chatbot-input"
+                            placeholder="Schreibe deine Nachricht..."
+                            autocomplete="off"
+                            aria-label="Deine Nachricht"
+                        >
+                        <button type="submit" aria-label="Nachricht senden">
+                            ➤
+                        </button>
+                    </form>
+                </div>
+            </aside>
+        </main>
+
+    <!-- Bottom Navigation -->
+    <script src="js/nav.js"></script>
+    
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/datenbank.js"></script>
+    <script src="js/f_fragen.js"></script>
+    <script src="js/f_kurse.js"></script>
+    <script src="js/f_matching.js"></script>
+    <script src="js/f_meldungen.js"></script>
+    <script src="js/f_quiz.js"></script>
+    <script src="js/f_bericht.js"></script>
+    <script src="js/f_chatbot.js"></script>
+</body>
+</html>
