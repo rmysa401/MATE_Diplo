@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Meine Fotos</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header header-back">
+      <a href="profil.html" class="back-btn" aria-label="Zurück zum Profil">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <h1 class="page-title">Meine Fotos</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <div class="notice error" id="fotoMessage" role="alert" hidden></div>
+
+      <p class="foto-hint" id="fotoHint">Lade deine Fotos …</p>
+
+      <!-- Fotos, die an deine E-Mail gesendet wurden -->
+      <section class="foto-list" id="fotoList" aria-label="Meine Fotos"></section>
+
+      <div class="empty-state" id="fotoEmpty" hidden>
+        <i class="fa-regular fa-image"></i>
+        <p>Noch keine Fotos vorhanden.</p>
+        <p class="empty-sub">Fotos, die wir dir per E-Mail schicken, findest du hier.</p>
+      </div>
+
+    </main>
+
+   
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script src="js/fotos.js"></script>
+</body>
+</html>

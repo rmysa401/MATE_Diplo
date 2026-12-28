@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Anmelden</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header header-back">
+      <a href="index.html" class="back-btn" aria-label="Zurück zur Startseite">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <h1 class="page-title">Anmelden</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <!-- Hero -->
+      <section class="hero-card mascot-right">
+        <img src="images/mate-mascot.svg" alt="MATE Maskottchen" class="mascot-img">
+        <div>
+          <h2 class="hero-title" id="heroTitle">Erstelle dein Konto</h2>
+          <p class="hero-text" id="heroText">Melde dich an, um Termine zu buchen, deinen Match zu finden und alle Funktionen von MATE zu nutzen.</p>
+        </div>
+      </section>
+
+      <!-- Meldungen vom Server (Fehler / Info) -->
+      <div class="notice" id="formMessage" role="alert" hidden></div>
+
+      <!-- Registrieren / Einloggen -->
+      <div class="tabs-segment" role="tablist" aria-label="Registrieren oder Einloggen">
+        <button type="button" role="tab" id="tabRegister" aria-selected="true" aria-controls="registerForm">Registrieren</button>
+        <button type="button" role="tab" id="tabLogin" aria-selected="false" aria-controls="loginForm">Einloggen</button>
+      </div>
+
+      <!-- Registrieren, Schritt 1 -->
+      <form id="registerForm" role="tabpanel" aria-labelledby="tabRegister" novalidate>
+        <div class="form-field">
+          <label for="regFirst">Vorname</label>
+          <div class="input-wrap">
+            <input type="text" id="regFirst" placeholder="Dein Vorname" autocomplete="given-name" maxlength="100">
+            <i class="fa-regular fa-user field-icon"></i>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="regLast">Nachname</label>
+          <div class="input-wrap">
+            <input type="text" id="regLast" placeholder="Dein Nachname" autocomplete="family-name" maxlength="100">
+            <i class="fa-regular fa-user field-icon"></i>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="regEmail">E-Mail</label>
+          <div class="input-wrap">
+            <input type="email" id="regEmail" placeholder="Deine E-Mail-Adresse" autocomplete="email" maxlength="150">
+            <i class="fa-regular fa-envelope field-icon"></i>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="regPw">Passwort</label>
+          <div class="input-wrap has-two-icons">
+            <input type="password" id="regPw" placeholder="Mindestens 8 Zeichen" autocomplete="new-password">
+            <i class="fa-solid fa-lock field-icon"></i>
+            <button type="button" class="toggle-pw" data-target="regPw" aria-label="Passwort anzeigen">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="regPw2">Passwort bestätigen</label>
+          <div class="input-wrap">
+            <input type="password" id="regPw2" placeholder="Passwort wiederholen" autocomplete="new-password">
+            <button type="button" class="toggle-pw" data-target="regPw2" aria-label="Passwort anzeigen">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="check-wrap form-field">
+          <label class="check-row" for="regTerms">
+            <input type="checkbox" id="regTerms">
+            <span>Ich akzeptiere die <a href="#" class="link">Datenschutzbestimmungen</a> und <a href="#" class="link">Nutzungsbedingungen</a>.</span>
+          </label>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Weiter <i class="fa-solid fa-arrow-right"></i></button>
+      </form>
+
+      <!-- Registrieren, Schritt 2 (Spalten der Tabellen Kunde und Adresse) -->
+      <form id="detailsForm" novalidate hidden>
+        <div class="form-field">
+          <label for="regBirth">Geburtsdatum</label>
+          <div class="input-wrap no-icon">
+            <input type="date" id="regBirth" min="1900-01-01" autocomplete="bday">
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="regPhone">Telefonnummer <span class="optional">(optional)</span></label>
+          <div class="input-wrap">
+            <input type="tel" id="regPhone" placeholder="z. B. +43 660 1234567" autocomplete="tel" maxlength="20">
+            <i class="fa-solid fa-phone field-icon"></i>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <h3 class="section-title">Adresse</h3>
+
+        <div class="form-row street-row">
+          <div class="form-field">
+            <label for="regStreet">Straße</label>
+            <div class="input-wrap no-icon">
+              <input type="text" id="regStreet" placeholder="Deine Straße" autocomplete="address-line1" maxlength="100">
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="regNumber">Hausnummer</label>
+            <div class="input-wrap no-icon">
+              <input type="text" id="regNumber" placeholder="z. B. 12a" autocomplete="off" maxlength="10">
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-row city-row">
+          <div class="form-field">
+            <label for="regPlz">PLZ</label>
+            <div class="input-wrap no-icon">
+              <input type="text" id="regPlz" placeholder="1010" inputmode="numeric" autocomplete="postal-code" maxlength="4">
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="regCity">Ort</label>
+            <div class="input-wrap no-icon">
+              <input type="text" id="regCity" placeholder="Dein Ort" autocomplete="address-level2" maxlength="100">
+            </div>
+            <p class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="btn-row details-actions">
+          <button type="button" class="btn btn-outline" id="backToStep1">Zurück</button>
+          <button type="submit" class="btn btn-primary" id="registerSubmit">Konto erstellen</button>
+        </div>
+      </form>
+
+      <!-- Einloggen -->
+      <form id="loginForm" role="tabpanel" aria-labelledby="tabLogin" novalidate hidden>
+        <div class="form-field">
+          <label for="loginEmail">E-Mail</label>
+          <div class="input-wrap">
+            <input type="email" id="loginEmail" placeholder="Deine E-Mail-Adresse" autocomplete="email">
+            <i class="fa-regular fa-envelope field-icon"></i>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="loginPw">Passwort</label>
+          <div class="input-wrap has-two-icons">
+            <input type="password" id="loginPw" placeholder="Dein Passwort" autocomplete="current-password">
+            <i class="fa-solid fa-lock field-icon"></i>
+            <button type="button" class="toggle-pw" data-target="loginPw" aria-label="Passwort anzeigen">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmit">Einloggen</button>
+      </form>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script src="js/anmelden.js"></script>
+</body>
+</html>

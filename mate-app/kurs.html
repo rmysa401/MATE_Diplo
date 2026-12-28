@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Kursdetails</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">MATE</h1>
+      <button class="icon-btn notification-btn" aria-label="Benachrichtigungen">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="index.html">Startseite</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="kurse.html">Kurse</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span aria-current="page">Kursdetails</span>
+      </nav>
+
+      <div class="notice error" id="kursMessage" role="alert" hidden></div>
+      <p class="kurs-hint" id="kursHint">Lade Kurs …</p>
+
+      <div id="kursDetail" hidden>
+        <section class="kurs-hero">
+          <p class="kurs-eyebrow" id="kBereich"></p>
+          <h2 id="kName"></h2>
+          <p class="kurs-lead" id="kBeschreibung"></p>
+        </section>
+
+        <section class="kurs-info" aria-labelledby="kInfoTitel">
+          <h3 id="kInfoTitel">Kursinformationen</h3>
+          <dl>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-solid fa-location-dot"></i></span><div><dt>Ort</dt><dd id="kOrt"></dd></div></div>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-regular fa-calendar"></i></span><div><dt>Beginn</dt><dd id="kBeginn"></dd></div></div>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-regular fa-calendar"></i></span><div><dt>Ende</dt><dd id="kEnde"></dd></div></div>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-solid fa-layer-group"></i></span><div><dt>Einheiten</dt><dd id="kEinheiten"></dd></div></div>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-regular fa-user"></i></span><div><dt>Plätze gesamt</dt><dd id="kPlaetze"></dd></div></div>
+            <div class="kurs-row"><span class="kurs-icon"><i class="fa-solid fa-euro-sign"></i></span><div><dt>Preis</dt><dd id="kPreis"></dd></div></div>
+          </dl>
+        </section>
+
+        <div class="kurs-actions">
+          <a href="termine.html" class="btn btn-primary btn-block" id="kBuchen">
+            <i class="fa-regular fa-calendar-check"></i> Termin buchen
+          </a>
+          <a href="kurse.html" class="btn btn-outline btn-block">
+            <i class="fa-solid fa-arrow-left"></i> Zurück zu den Kursen
+          </a>
+        </div>
+      </div>
+
+      <div class="kurs-actions" id="kursBack" hidden>
+        <a href="kurse.html" class="btn btn-outline btn-block">
+          <i class="fa-solid fa-arrow-left"></i> Zurück zu den Kursen
+        </a>
+      </div>
+
+    </main>
+
+   
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script src="js/kurse.js"></script>
+</body>
+</html>

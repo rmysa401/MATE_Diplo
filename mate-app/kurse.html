@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Kurse</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">MATE</h1>
+      <button class="icon-btn notification-btn" aria-label="Benachrichtigungen">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <nav class="breadcrumb" aria-label="Brotkrumen">
+        <a href="index.html">Startseite</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span aria-current="page">Kurse</span>
+      </nav>
+
+      <section class="kurs-hero">
+        <p class="kurs-eyebrow">Weiterbildung für deine Zukunft</p>
+        <h2>Kurse</h2>
+        <p class="kurs-lead">Entdecke unsere Kurse und finde das passende Angebot für dich.</p>
+      </section>
+
+           <div class="kurs-kopf">
+        <h3 class="section-title">Kursangebote</h3>
+        <div class="kurs-tools">
+          <button type="button" class="kurs-tool" id="btnFilter" aria-haspopup="dialog" disabled>
+            <i class="fa-solid fa-filter"></i> Filter <span class="kurs-badge" id="filterBadge" hidden></span>
+          </button>
+          <button type="button" class="kurs-tool" id="btnSort" aria-haspopup="dialog" disabled>
+            <i class="fa-solid fa-arrow-down-wide-short"></i> Sortieren
+          </button>
+        </div>
+      </div>
+
+      <div class="kurs-aktiv" id="kursAktiv" hidden>
+        <span>Filter: <strong id="kursAktivText"></strong></span>
+        <button type="button" id="aktivReset">Zurücksetzen</button>
+      </div>
+
+      <div class="notice error" id="kursMessage" role="alert" hidden></div>
+      <p class="kurs-hint" id="kursHint">Lade Kurse …</p>
+      <p class="kurs-count" id="kursCount" hidden></p>
+
+      <section class="kurs-list" id="kursList" aria-label="Kursangebote"></section>
+
+      <div class="kurs-empty" id="kursEmpty" hidden>
+        <i class="fa-solid fa-graduation-cap"></i>
+        <p>Aktuell gibt es keine Kurse.</p>
+      </div>
+
+      <div class="kurs-empty" id="kursKeine" hidden>
+        <i class="fa-solid fa-filter-circle-xmark"></i>
+        <p>Keine Kurse für diese Auswahl.</p>
+        <button type="button" class="btn btn-outline" id="keineReset">Filter zurücksetzen</button>
+      </div>
+    </main>
+
+   
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+        <!-- Filter- und Sortier-Fenster -->
+    <div class="sheet-overlay" id="sheetOverlay" hidden>
+      <div class="sheet-backdrop" data-close></div>
+
+      <section class="sheet" id="sheetFilter" role="dialog" aria-modal="true" aria-labelledby="sheetFilterTitel" hidden>
+        <span class="sheet-handle"></span>
+        <div class="sheet-kopf">
+          <div>
+            <h3 id="sheetFilterTitel">Kurse filtern</h3>
+            <p>Wähle einen Filter. Die Liste wird direkt aktualisiert.</p>
+          </div>
+          <button type="button" class="sheet-close" data-close aria-label="Schließen"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="filterGruppen"></div>
+        <div class="sheet-actions">
+          <button type="button" class="btn btn-outline" id="filterReset">Zurücksetzen</button>
+          <button type="button" class="btn btn-primary" data-close>Fertig</button>
+        </div>
+      </section>
+
+      <section class="sheet" id="sheetSort" role="dialog" aria-modal="true" aria-labelledby="sheetSortTitel" hidden>
+        <span class="sheet-handle"></span>
+        <div class="sheet-kopf">
+          <div>
+            <h3 id="sheetSortTitel">Kurse sortieren</h3>
+            <p>Die gewählte Reihenfolge wird direkt übernommen.</p>
+          </div>
+          <button type="button" class="sheet-close" data-close aria-label="Schließen"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="sort-liste" id="sortListe" role="radiogroup" aria-labelledby="sheetSortTitel"></div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script src="js/kurse.js"></script>
+</body>
+</html>

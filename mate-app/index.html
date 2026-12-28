@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Dein digitaler Messebegleiter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper (Mobile View Frame) -->
+  <div class="app-container">
+    
+    <!-- Header -->
+    <header class="app-header">
+      <h1 class="logo">MATE</h1>
+      <button class="icon-btn notification-btn" aria-label="Benachrichtigungen">
+        <i class="fa-regular fa-bell"></i>
+      </button>
+    </header>
+
+    <!-- Main Scrollbare Inhalt -->
+    <main class="app-content">
+      
+      <!-- Grüßen  -->
+      <section class="greeting-banner">
+        <div class="greeting-text">
+          <h2>Hallo <span id="userName">Gast</span></h2>
+          <p class="subtitle">Dein digitaler Messebegleiter</p>
+        </div>
+        
+        <div class="welcome-card">
+          <div class="mascot-wrapper">
+            <img src="images/mate-mascot.svg" alt="MATE Maskottchen" class="mascot-img">
+          </div>
+          <div class="bubble">
+            <p><strong>Schön, dass du da bist!</strong></p>
+            <p>Ich helfe dir, die passenden Aussteller, Termine und Infos zu finden.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Action Boxen -->
+      <section class="action-grid">
+        <a href="termine.html" class="grid-card card-dark-blue">
+          <i class="fa-regular fa-calendar-days card-icon"></i>
+          <span>Termine<br><small>verwalten</small></span>
+        </a>
+
+        <a href="#matchfinder" class="grid-card card-red">
+          <i class="fa-solid fa-users-viewfinder card-icon"></i>
+          <span>Match-Finder<br><small>finden</small></span>
+        </a>
+
+        <a href="#chat" class="grid-card card-light-blue">
+          <i class="fa-regular fa-comments card-icon"></i>
+          <span>KI-Chat<br><small>fragen</small></span>
+        </a>
+
+        <a href="#infos" class="grid-card card-light-blue">
+          <i class="fa-solid fa-circle-info card-icon"></i>
+          <span>Infos<br><small>entdecken</small></span>
+        </a>
+      </section>
+
+      <!-- Nächste Termin -->
+     <!--Noch nichts-->
+
+    </main>
+
+  
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+    
+  </div>
+
+  <script src="js/script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script>
+  (async function () {
+    try {
+      var el = document.getElementById("userName");
+      if (!el || !supabaseClient) return;
+
+      var s = await supabaseClient.auth.getSession();
+      var user = s.data.session && s.data.session.user;
+      if (!user) return;
+
+      var name = (user.user_metadata && user.user_metadata.vorname) || "";
+      var r = await supabaseClient.from("Kunde").select("vorname").eq("email", user.email).maybeSingle();
+      if (r.data && r.data.vorname) name = r.data.vorname;
+
+      if (name) el.textContent = name;
+    } catch (e) {
+      console.error(e);
+    }
+  })();
+</script>
+</body>
+</html>

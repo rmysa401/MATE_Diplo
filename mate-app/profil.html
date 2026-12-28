@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MATE - Profil</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="fontawesome/css/all.min.css">
+</head>
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header header-back">
+      <a href="index.html" class="back-btn" aria-label="Zurück zur Startseite">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <h1 class="page-title">Profil</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main class="app-content">
+
+      <!-- Fehlermeldung -->
+      <div class="notice error" id="profileMessage" role="alert" hidden></div>
+
+      <!-- Name + E-Mail -->
+      <section class="profile-head">
+        <div class="avatar" id="avatar" aria-hidden="true">?</div>
+        <div>
+          <h2 class="profile-name" id="profileName">Lade …</h2>
+          <p class="profile-mail" id="profileMail"></p>
+        </div>
+      </section>
+
+      <!-- Erfolgsmeldung nach dem Speichern -->
+      <div class="notice" id="profileSuccess" role="status" hidden></div>
+
+      <!-- Meine Daten (Tabellen Kunde und Adresse): Ansicht -->
+      <div id="viewBlock">
+        <h3 class="section-title">Meine Daten</h3>
+        <dl class="info-card">
+          <div class="info-row"><dt>Vorname</dt><dd id="dVorname">–</dd></div>
+          <div class="info-row"><dt>Nachname</dt><dd id="dNachname">–</dd></div>
+          <div class="info-row"><dt>E-Mail</dt><dd id="dEmail">–</dd></div>
+          <div class="info-row"><dt>Geburtsdatum</dt><dd id="dGeburtsdatum">–</dd></div>
+          <div class="info-row"><dt>Telefonnummer</dt><dd id="dTelefon">–</dd></div>
+          <div class="info-row"><dt>Straße</dt><dd id="dStrasse">–</dd></div>
+          <div class="info-row"><dt>Hausnummer</dt><dd id="dHausnummer">–</dd></div>
+          <div class="info-row"><dt>PLZ</dt><dd id="dPlz">–</dd></div>
+          <div class="info-row"><dt>Ort</dt><dd id="dOrt">–</dd></div>
+        </dl>
+        <div class="form-field">
+          <button type="button" class="btn btn-outline btn-block" id="editBtn" disabled>
+            <i class="fa-solid fa-pen"></i> Daten bearbeiten
+          </button>
+        </div>
+      </div>
+
+      <!-- Meine Daten: Bearbeiten -->
+      <form id="editForm" novalidate hidden>
+        <h3 class="section-title">Daten bearbeiten</h3>
+
+        <div class="form-field">
+          <label for="eFirst">Vorname</label>
+          <div class="input-wrap no-icon"><input type="text" id="eFirst" autocomplete="given-name" maxlength="100"></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="eLast">Nachname</label>
+          <div class="input-wrap no-icon"><input type="text" id="eLast" autocomplete="family-name" maxlength="100"></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="eEmail">E-Mail <span class="optional">(nicht änderbar)</span></label>
+          <div class="input-wrap no-icon"><input type="email" id="eEmail" disabled></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="eBirth">Geburtsdatum</label>
+          <div class="input-wrap no-icon"><input type="date" id="eBirth" min="1900-01-01" autocomplete="bday"></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-field">
+          <label for="ePhone">Telefonnummer <span class="optional">(optional)</span></label>
+          <div class="input-wrap no-icon"><input type="tel" id="ePhone" placeholder="z. B. +43 660 1234567" autocomplete="tel" maxlength="20"></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+
+        <div class="form-row street-row">
+          <div class="form-field">
+            <label for="eStreet">Straße</label>
+            <div class="input-wrap no-icon"><input type="text" id="eStreet" autocomplete="address-line1" maxlength="100"></div>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="eNumber">Hausnummer</label>
+            <div class="input-wrap no-icon"><input type="text" id="eNumber" autocomplete="off" maxlength="10"></div>
+            <p class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-row city-row">
+          <div class="form-field">
+            <label for="ePlz">PLZ</label>
+            <div class="input-wrap no-icon"><input type="text" id="ePlz" inputmode="numeric" autocomplete="postal-code" maxlength="4"></div>
+            <p class="field-error" role="alert"></p>
+          </div>
+          <div class="form-field">
+            <label for="eCity">Ort</label>
+            <div class="input-wrap no-icon"><input type="text" id="eCity" autocomplete="address-level2" maxlength="100"></div>
+            <p class="field-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="btn-row details-actions">
+          <button type="button" class="btn btn-outline" id="cancelEdit">Abbrechen</button>
+          <button type="submit" class="btn btn-primary" id="saveEdit">Speichern</button>
+        </div>
+      </form>
+
+      <!-- Menü -->
+      <nav class="menu-list" aria-label="Mein Bereich">
+        <a href="termine.html" class="menu-item">
+          <i class="fa-regular fa-calendar-days"></i>
+          <span>Meine Termine</span>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+        <a href="fotos.html" class="menu-item">
+          <i class="fa-regular fa-image"></i>
+          <span>Meine Fotos</span>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+        <a href="matches.html" class="menu-item">
+          <i class="fa-regular fa-heart"></i>
+          <span>Meine Matches</span>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+      </nav>
+
+      <div class="menu-list">
+        <button type="button" class="menu-item danger" id="logoutBtn">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Abmelden</span>
+        </button>
+      </div>
+
+    </main>
+
+   
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="termine.html" class="nav-item">
+        <i class="fa-regular fa-calendar-days"></i>
+        <span>Termine</span>
+      </a>
+      <a href="kurse.html" class="nav-item">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <span>Kurse</span>
+      </a>
+      <a href="#match" class="nav-item">
+        <i class="fa-solid fa-heart"></i>
+        <span>Match</span>
+      </a>
+      <a href="profil.html" class="nav-item">
+        <i class="fa-regular fa-user"></i>
+        <span>Profil</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/datenbank.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
