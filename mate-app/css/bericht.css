@@ -1,37 +1,262 @@
-/* Aussehen der Knöpfe und des Berichts (Bildschirm und Drucken) BERICHT.css*/
-#leiste { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: 32px 0; }
+/* Aussehen der Knöpfe und des Berichts (Bildschirm und Drucken) BERICHT.css */
+#leiste {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin: 32px 0;
+}
 
-/* alle Knöpfe wie der "Weiter"-Knopf im Quiz: rot, weiße Schrift, abgerundet */
-#leiste button, #leiste button:hover { width: 270px; height: 54px; margin: 0; padding: 0; font: inherit; border: none; border-radius: 12px; background: #B3072C; color: white; cursor: pointer; transform: none; box-shadow: none; filter: none; transition: none; }
-#leiste button:disabled { opacity: 0.5; cursor: default; }
-#leiste button[hidden] { display: none; }
-#bericht, #druck { text-align: left; color: #003770; font-size: 14px; line-height: 1.5; }
-#bericht *, #druck * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.r-kopf { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #003770; padding-bottom: 8px; }
-.r-name-gross { font-size: 22px; font-weight: bold; }
-.r-titel { border-bottom: 1px solid #DAEDFB; margin: 24px 0 10px; padding-bottom: 4px; font-size: 13px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; break-after: avoid; }
-.r-zeile { display: flex; align-items: center; margin: 6px 0; }
-.r-name { width: 40%; }
-.r-spur { flex: 1; background: #DAEDFB; margin-right: 12px; }
-.r-balken { height: 8px; background: #003770; }
-.r-wert { width: 45px; text-align: right; }
-.r-reihe { display: flex; gap: 12px; }
-.r-karte { flex: 1; border: 1px solid #DAEDFB; padding: 12px; text-align: center; }
-.r-kreis { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 8px; display: flex; align-items: center; justify-content: center; }
-.r-mitte { width: 54px; height: 54px; border-radius: 50%; background: white; line-height: 54px; font-weight: bold; }
-.r-text { white-space: pre-line; break-inside: avoid; }
-.r-job { padding: 6px 0; border-bottom: 1px solid #DAEDFB; }
-.r-fuss { margin-top: 32px; font-size: 11px; color: #666; }
-#bericht:empty { display: none; }
-#druck { display: none; }
+#leiste button,
+#leiste button:hover {
+  width: 270px;
+  height: 54px;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  border: none;
+  border-radius: 12px;
+  background: #B3072C;
+  color: white;
+  cursor: pointer;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+  transition: none;
+}
 
-/* A4-Blatt am Bildschirm, mit 2 cm Rand wie in Word */
-#bericht { box-sizing: border-box; width: 100%; max-width: 210mm; min-height: 297mm; margin: 0 auto 32px; padding: 20mm; background: white; border: 1px solid #ccc; box-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+#leiste button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
 
-/* beim Drucken: A4 mit 2 cm Rand auf jeder Seite */
-@page { size: A4; margin: 20mm; }
+#leiste button[hidden] {
+  display: none;
+}
+
+#bericht,
+#druck {
+  text-align: left;
+  color: #003770;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#bericht *,
+#druck * {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  box-sizing: border-box;
+}
+
+.r-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 3px solid #003770;
+  padding-bottom: 8px;
+}
+
+.r-name-gross {
+  font-size: 20px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+.r-titel {
+  border-bottom: 1px solid #DAEDFB;
+  margin: 24px 0 10px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  break-after: avoid;
+}
+
+/* Interessen-Zeilen: Name + Balken + % */
+.r-zeile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+
+.r-name {
+  flex: 0 0 42%;
+  max-width: 42%;
+  font-size: 13px;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.r-spur {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 8px;
+  background: #DAEDFB;
+  border-radius: 999px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.r-balken {
+  height: 100%;
+  background: #003770;
+}
+
+.r-wert {
+  flex: 0 0 48px;
+  text-align: right;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Kurs-Karten: am Bildschirm sauber gestapelt (kein Überlappen) */
+.r-reihe {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.r-karte {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #DAEDFB;
+  border-radius: 10px;
+  padding: 14px 12px;
+  text-align: center;
+  background: #fff;
+  overflow-wrap: break-word;
+}
+
+.r-kreis {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.r-mitte {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: white;
+  line-height: 56px;
+  font-weight: bold;
+}
+
+.r-text {
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  break-inside: avoid;
+}
+
+.r-job {
+  padding: 6px 0;
+  border-bottom: 1px solid #DAEDFB;
+  overflow-wrap: break-word;
+}
+
+.r-fuss {
+  margin-top: 28px;
+  font-size: 11px;
+  color: #666;
+}
+
+#bericht:empty {
+  display: none;
+}
+
+#druck {
+  display: none;
+}
+
+/* A4-Blatt am Bildschirm */
+#bericht {
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto 32px;
+  padding: 20mm;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+@media screen and (max-width: 600px) {
+  #bericht {
+    padding: 14px;
+    min-height: auto;
+    border-radius: 12px;
+  }
+
+  #bericht .r-kopf {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #bericht .r-zeile {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+
+  #bericht .r-name {
+    flex: 1 1 calc(100% - 58px);
+    max-width: calc(100% - 58px);
+  }
+
+  #bericht .r-spur {
+    order: 3;
+    flex: 1 1 100%;
+  }
+}
+
+/* Beim Drucken/PDF: A4 mit 3 Kreisen nebeneinander */
+@page {
+  size: A4;
+  margin: 20mm;
+}
+
 @media print {
-  html, body { display: block !important; margin: 0 !important; padding: 0 !important; background: white !important; }
-  body > * { display: none !important; }
-  body > #druck { display: block !important; }
+  html,
+  body {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  body > #druck {
+    display: block !important;
+    max-width: none !important;
+    min-height: auto !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #druck .r-reihe {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+
+  #druck .r-karte {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+    break-inside: avoid;
+  }
 }

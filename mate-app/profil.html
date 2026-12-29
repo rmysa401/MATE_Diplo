@@ -6,7 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>MATE - Profil</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bericht.css">
   <link rel="stylesheet" href="fontawesome/css/all.min.css">
+  <style>
+    #mein-bericht-section #bericht {
+      max-width: 100%;
+      min-height: auto;
+      padding: 16px;
+      margin: 12px 0 0;
+      box-shadow: none;
+      border-radius: 12px;
+    }
+    #mein-bericht-section .r-reihe {
+      flex-wrap: wrap;
+    }
+    #mein-bericht-section .r-karte {
+      flex: 1 1 140px;
+    }
+  </style>
 </head>
 <body>
 
@@ -140,10 +157,28 @@
         </a>
         <a href="matches.html" class="menu-item">
           <i class="fa-regular fa-heart"></i>
-          <span>Meine Matches</span>
+          <span>Meine Merkliste</span>
+          <i class="fa-solid fa-chevron-right arrow-icon"></i>
+        </a>
+        <a href="#mein-bericht-section" id="menuBerichtLink" class="menu-item">
+          <i class="fa-regular fa-file-lines"></i>
+          <span>Mein Bericht</span>
           <i class="fa-solid fa-chevron-right arrow-icon"></i>
         </a>
       </nav>
+
+      <section id="mein-bericht-section" class="menu-list" hidden>
+        <div class="menu-item" style="flex-direction: column; align-items: stretch; gap: 8px;">
+          <strong>Mein persönlicher Bericht</strong>
+          <small id="berichtMeta" style="opacity: 0.7;"></small>
+          <p id="berichtText" style="margin: 0;">Noch kein Bericht gespeichert.</p>
+          <ul id="berichtKurse" style="margin: 0; padding-left: 18px;" hidden></ul>
+          <button type="button" class="btn btn-outline btn-block" id="berichtPdfBtn" hidden>
+            Als PDF speichern
+          </button>
+          <div id="bericht"></div>
+        </div>
+      </section>
 
       <div class="menu-list">
         <button type="button" class="menu-item danger" id="logoutBtn">
@@ -162,6 +197,7 @@
   <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/datenbank.js"></script>
+  <script src="js/f_kundenbericht.js"></script>
   <script src="js/profile.js"></script>
 </body>
 </html>

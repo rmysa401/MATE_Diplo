@@ -114,3 +114,5 @@ var fragen = [
     ]
   }
 ];
+
+window.kategorien = kategorien;

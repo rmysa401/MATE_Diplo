@@ -24,41 +24,29 @@ function berechneMatch(antworten) {
       var gewaehlt = antworten[i];
 
       if (Array.isArray(gewaehlt)) {
-
         for (var a = 0; a < gewaehlt.length; a++) {
           var antwort = frage.antworten[gewaehlt[a]];
-
           for (bereich in antwort.punkte) {
             erreicht[bereich] += antwort.punkte[bereich];
           }
         }
-
       } else {
         var antwort = frage.antworten[gewaehlt];
-
         for (bereich in antwort.punkte) {
           erreicht[bereich] += antwort.punkte[bereich];
         }
       }
 
-      // Maximale Punkte berechnen:
-      // Bei Mehrfachauswahl die zwei höchsten Werte addieren.
-
       for (bereich in kategorien) {
         var werte = [];
-
         for (var a = 0; a < frage.antworten.length; a++) {
           var p = frage.antworten[a].punkte[bereich] || 0;
           werte.push(p);
         }
-
-        werte.sort(function(x, y) {
-          return y - x;
-        });
+        werte.sort(function(x, y) { return y - x; });
 
         if (frage.mehrfach) {
-          moeglich[bereich] +=
-            (werte[0] || 0) + (werte[1] || 0);
+          moeglich[bereich] += (werte[0] || 0) + (werte[1] || 0);
         } else {
           moeglich[bereich] += werte[0] || 0;
         }
@@ -67,29 +55,23 @@ function berechneMatch(antworten) {
   }
 
   // Interessenprofil in Prozent
-
   var interessen = {};
-
   for (bereich in kategorien) {
     interessen[bereich] = moeglich[bereich] > 0
-      ? Math.min(100, Math.round(
-          erreicht[bereich] / moeglich[bereich] * 100
-        ))
+      ? Math.min(100, Math.round(erreicht[bereich] / moeglich[bereich] * 100))
       : 0;
   }
 
-  // Kurs-Matches berechnen
-
+  // Kurs-Matches berechnen (inkl. optionaler kurs_id / id)
   var ergebnis = [];
-
   for (var k = 0; k < kurse.length; k++) {
     var summe = 0;
-
     for (var b = 0; b < kurse[k].bereiche.length; b++) {
       summe += interessen[kurse[k].bereiche[b]] || 0;
     }
 
     ergebnis.push({
+      kurs_id: kurse[k].kurs_id || kurse[k].id || null,
       titel: kurse[k].titel,
       bereiche: kurse[k].bereiche,
       match: kurse[k].bereiche.length > 0
@@ -98,16 +80,9 @@ function berechneMatch(antworten) {
     });
   }
 
-  // Beste zuerst, maximal drei Kurse
-
-  ergebnis.sort(function(x, y) {
-    return y.match - x.match;
-  });
-
+  ergebnis.sort(function(x, y) { return y.match - x.match; });
   ergebnis = ergebnis
-    .filter(function(kurs) {
-      return kurs.match > 0;
-    })
+    .filter(function(kurs) { return kurs.match > 0; })
     .slice(0, 3);
 
   return {
@@ -116,14 +91,8 @@ function berechneMatch(antworten) {
   };
 }
 
-
-
-
-
 function erstelleBerichtDaten(ergebnis) {
-
   var profil = [];
-
   for (var bereich in ergebnis.interessen) {
     profil.push({
       id: bereich,
@@ -131,23 +100,17 @@ function erstelleBerichtDaten(ergebnis) {
       prozent: ergebnis.interessen[bereich]
     });
   }
-
-  profil.sort(function(a, b) {
-    return b.prozent - a.prozent;
-  });
+  profil.sort(function(a, b) { return b.prozent - a.prozent; });
 
   return {
     interessenprofil: profil,
-
     topInteressen: profil.slice(0, 3),
-
     kurse: ergebnis.kurse.map(function(kurs) {
       return {
+        kurs_id: kurs.kurs_id || null,
         titel: kurs.titel,
         match: kurs.match,
-        bereiche: kurs.bereiche.map(function(id) {
-          return kategorien[id];
-        })
+        bereiche: kurs.bereiche.map(function(id) { return kategorien[id]; })
       };
     })
   };
