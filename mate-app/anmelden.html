@@ -26,7 +26,7 @@
 
       <!-- Hero -->
       <section class="hero-card mascot-right">
-        <img src="images/mate-mascot.svg" alt="MATE Maskottchen" class="mascot-img">
+        <img src="images/D1_farbig.svg" alt="MATE Maskottchen" class="mascot-img">
         <div>
           <h2 class="hero-title" id="heroTitle">Erstelle dein Konto</h2>
           <p class="hero-text" id="heroText">Melde dich an, um Termine zu buchen, deinen Match zu finden und alle Funktionen von MATE zu nutzen.</p>
@@ -143,6 +143,14 @@
           </div>
         </div>
 
+       <div class="form-field">
+        <label for="regDoor">Türnummer <span class="optional">(optional)</span></label>
+        <div class="input-wrap no-icon">
+          <input type="text" id="regDoor" placeholder="z. B. 4" autocomplete="off" maxlength="10">
+        </div>
+        <p class="field-error" role="alert"></p>
+      </div>
+
         <div class="form-row city-row">
           <div class="form-field">
             <label for="regPlz">PLZ</label>
@@ -193,8 +201,55 @@
       </form>
 
     </main>
+    <!-- MATE KI-Chat -->
+            <button id="chatbot-toggle" class="chatbot-toggle" aria-label="MATE AI öffnen">
+                <img src="images/D1_farbig.svg" alt="">
+                <span class="chatbot-online"></span>
+            </button>
 
-<script src="js/nav.js"></script>
+            <aside id="chatbot-panel" class="chatbot-panel" aria-label="MATE KI-Chat" hidden>
+                <div class="chatbot-header">
+                    <img id="chatbot-kopfbild" src="images/D1_farbig.svg" alt="">
+
+                    <div class="chatbot-header-info">
+                        <strong>MATE AI</strong>
+                        <span id="chatbot-status">Online</span>
+                    </div>
+
+                    <button id="chatbot-close" class="chatbot-close" aria-label="Chat schließen">
+                        &times;
+                    </button>
+                </div>
+
+                <div id="chatbot-messages" class="chatbot-messages" aria-live="polite">
+                    <div class="chatbot-message bot-message">
+                        Hallo! 👋 Ich bin deine MATE AI.
+                        <br><br>
+                        Ich helfe dir gerne bei Fragen zu BFI-Kursen,
+                        Ausbildungen und Bildungsangeboten.
+                        <br><br>
+                        Was möchtest du wissen?
+                    </div>
+                </div>
+
+                <div class="chatbot-input-area">
+                    <form id="chatbot-form">
+                        <input
+                            type="text"
+                            id="chatbot-input"
+                            placeholder="Schreibe deine Nachricht..."
+                            autocomplete="off"
+                            aria-label="Deine Nachricht"
+                        >
+                        <button type="submit" aria-label="Nachricht senden">
+                            ➤
+                        </button>
+                    </form>
+                </div>
+            </aside>
+        </main>
+<!--Bottom nav-->
+  <script src="js/nav.js"></script>
 
   </div>
 

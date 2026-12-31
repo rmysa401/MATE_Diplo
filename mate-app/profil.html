@@ -67,6 +67,7 @@
           <div class="info-row"><dt>Telefonnummer</dt><dd id="dTelefon">–</dd></div>
           <div class="info-row"><dt>Straße</dt><dd id="dStrasse">–</dd></div>
           <div class="info-row"><dt>Hausnummer</dt><dd id="dHausnummer">–</dd></div>
+          <div class="info-row"><dt>Türnummer</dt><dd id="dTuer">–</dd></div>
           <div class="info-row"><dt>PLZ</dt><dd id="dPlz">–</dd></div>
           <div class="info-row"><dt>Ort</dt><dd id="dOrt">–</dd></div>
         </dl>
@@ -123,6 +124,12 @@
             <p class="field-error" role="alert"></p>
           </div>
         </div>
+
+        <div class="form-field">
+        <label for="eDoor">Türnummer <span class="optional">(optional)</span></label>
+        <div class="input-wrap no-icon"><input type="text" id="eDoor" autocomplete="off" maxlength="10"></div>
+        <p class="field-error" role="alert"></p>
+      </div>
 
         <div class="form-row city-row">
           <div class="form-field">
@@ -188,7 +195,53 @@
       </div>
 
     </main>
+<!-- MATE KI-Chat -->
+            <button id="chatbot-toggle" class="chatbot-toggle" aria-label="MATE AI öffnen">
+                <img src="images/D1_farbig.svg" alt="">
+                <span class="chatbot-online"></span>
+            </button>
 
+            <aside id="chatbot-panel" class="chatbot-panel" aria-label="MATE KI-Chat" hidden>
+                <div class="chatbot-header">
+                    <img id="chatbot-kopfbild" src="images/D1_farbig.svg" alt="">
+
+                    <div class="chatbot-header-info">
+                        <strong>MATE AI</strong>
+                        <span id="chatbot-status">Online</span>
+                    </div>
+
+                    <button id="chatbot-close" class="chatbot-close" aria-label="Chat schließen">
+                        &times;
+                    </button>
+                </div>
+
+                <div id="chatbot-messages" class="chatbot-messages" aria-live="polite">
+                    <div class="chatbot-message bot-message">
+                        Hallo! 👋 Ich bin deine MATE AI.
+                        <br><br>
+                        Ich helfe dir gerne bei Fragen zu BFI-Kursen,
+                        Ausbildungen und Bildungsangeboten.
+                        <br><br>
+                        Was möchtest du wissen?
+                    </div>
+                </div>
+
+                <div class="chatbot-input-area">
+                    <form id="chatbot-form">
+                        <input
+                            type="text"
+                            id="chatbot-input"
+                            placeholder="Schreibe deine Nachricht..."
+                            autocomplete="off"
+                            aria-label="Deine Nachricht"
+                        >
+                        <button type="submit" aria-label="Nachricht senden">
+                            ➤
+                        </button>
+                    </form>
+                </div>
+            </aside>
+        </main>
     <!-- Bottom Navigation -->
     <script src="js/nav.js"></script>
 
@@ -196,8 +249,10 @@
 
   <!-- Reihenfolge wichtig: erst Supabase, dann datenbank.js, dann diese Seite -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/f_chatbot.js"></script>
   <script src="js/datenbank.js"></script>
   <script src="js/f_kundenbericht.js"></script>
   <script src="js/profile.js"></script>
+  
 </body>
 </html>

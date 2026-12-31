@@ -75,7 +75,7 @@
     if (aId === null || aId === undefined) { return null; }
     var res = await client
       .from("Adresse")
-      .select("strasse, hausnummer, plz, ort")
+      .select("strasse, hausnummer, tuernummer, plz, ort")
       .eq("a_id", aId)
       .maybeSingle();
     if (res.error) { throw res.error; }
@@ -107,7 +107,8 @@
       p_strasse: meta.strasse,
       p_hausnummer: meta.hausnummer,
       p_plz: Number(meta.plz),
-      p_ort: meta.ort
+      p_ort: meta.ort,
+      p_tuernummer: meta.tuernummer || null
     });
     return res.error || null;
   }
@@ -141,6 +142,7 @@
     setText("dTelefon", kunde.telefonnummer);
     setText("dStrasse", current.adresse.strasse);
     setText("dHausnummer", current.adresse.hausnummer);
+    setText("dTuer", current.adresse.tuernummer);
     setText("dPlz", current.adresse.plz);
     setText("dOrt", current.adresse.ort);
 
@@ -272,6 +274,8 @@
 
   var PHONE_RE = /^\+?[0-9 ()\/-]{6,20}$/;
   var PLZ_RE = /^\d{4}$/;
+  var CITY_RE = /^(?=.*\p{L})[\p{L} .'\-\/()]{2,50}$/u;       /* Buchstaben, keine reine Zahl */
+  var HOUSE_RE = /^(?=.*[\p{L}\d])[\p{L}\d .\-\/]{1,10}$/u;   /* z. B. 12a, 3-5, 10/2, Top 5 */
 
   function val(id) { return $(id).value.trim(); }
   function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -311,6 +315,7 @@
     $("ePhone").value = k.telefonnummer || "";
     $("eStreet").value = a.strasse || "";
     $("eNumber").value = a.hausnummer || "";
+    $("eDoor").value = a.tuernummer || "";
     $("ePlz").value = (a.plz === null || a.plz === undefined) ? "" : String(a.plz);
     $("eCity").value = a.ort || "";
 
@@ -360,9 +365,10 @@
     if (phone && !PHONE_RE.test(phone)) { fail("ePhone", "Bitte gib eine gültige Telefonnummer ein."); }
 
     if (!val("eStreet")) { fail("eStreet", "Bitte ausfüllen."); }
-    if (!val("eNumber")) { fail("eNumber", "Bitte ausfüllen."); }
+    if (!HOUSE_RE.test(val("eNumber"))) { fail("eNumber", "Bitte gib eine gültige Hausnummer ein."); }
+    if (val("eDoor") && !HOUSE_RE.test(val("eDoor"))) { fail("eDoor", "Bitte gib eine gültige Türnummer ein."); }
     if (!PLZ_RE.test(val("ePlz"))) { fail("ePlz", "Bitte 4 Ziffern."); }
-    if (!val("eCity")) { fail("eCity", "Bitte ausfüllen."); }
+    if (!CITY_RE.test(val("eCity"))) { fail("eCity", "Bitte gib einen gültigen Ort ein."); }
 
     if (first) { $(first).focus(); }
     return !first;
@@ -387,7 +393,8 @@
         p_strasse: val("eStreet"),
         p_hausnummer: val("eNumber"),
         p_plz: Number(val("ePlz")),
-        p_ort: val("eCity")
+        p_ort: val("eCity"),
+        p_tuernummer: val("eDoor") || null
       });
       if (res.error) { throw res.error; }
 
