@@ -1,27 +1,44 @@
-<!-- kurs_finder.html -->
 <!DOCTYPE html>
 <html lang="de">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MATE - Kurs Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MATE - Kurs-Finder</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/bericht.css">
     <link rel="stylesheet" href="css/meldungen.css">
+    <link rel="stylesheet" href="css/chatbot.css">
+    <link rel="stylesheet" href="css/kursfinder.css">
     <link rel="stylesheet" href="fontawesome/css/all.min.css">
 </head>
 <body class="kurs-finder-page">
     <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="logo">MATE</h1>
+            <button class="icon-btn notification-btn" aria-label="Benachrichtigungen">
+                <i class="fa-regular fa-bell"></i>
+            </button>
+        </header>
+
+        <!-- Main Content -->
         <main class="app-content">
-            <div class="top-back-bar">
-                <a href="index.html" class="back-home-link">
-                    <i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite
-                </a>
-            </div>
 
-            <h1>Kurs-Finder</h1>
+            <nav class="breadcrumb" aria-label="Brotkrumen">
+                <a href="index.html">Startseite</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span aria-current="page">Kurs-Finder</span>
+            </nav>
 
-            <!-- Roboter Meldung -->
+            <!-- Hero-Box (wie im Screenshot) -->
+            <section class="kurs-hero">
+                <p class="kurs-eyebrow">Orientierung für deine Zukunft</p>
+                <h2>Kurs-Finder</h2>
+                <p class="kurs-lead">Beantworte ein paar Fragen und entdecke Weiterbildungen, die zu deinen Interessen passen.</p>
+            </section>
+
+            <!-- Roboter-Block (wieder drin) -->
             <div id="meldung" class="meldung">
                 <svg class="gesicht" viewBox="0 0 100 100" role="img" aria-label="MATE Roboter">
                     <image width="100" height="100" href="images/robot.png"/>
