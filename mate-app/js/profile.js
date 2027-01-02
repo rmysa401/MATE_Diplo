@@ -2,7 +2,7 @@
    Benötigt: supabase-js (CDN), js/datenbank.js (stellt "supabaseClient" bereit)
    und optional js/f_kundenbericht.js (stellt "window.MateBericht" bereit).
    - nicht eingeloggt  -> anmelden.html
-   - legt beim ersten Login die Zeilen in "Kunde" / "Adresse" an (Funktion kunde_anlegen, siehe supabase.sql)
+   - legt beim ersten Login die Zeilen in "Kunde" / "Kundenadresse" an (Funktion kunde_anlegen, siehe supabase.sql)
    - zeigt alle Daten an und lässt sie bearbeiten (Funktion kunde_aktualisieren), Abmelden
    - lädt und zeigt den persönlichen Bericht aus "Kundenbericht" */
 (function () {
@@ -74,7 +74,7 @@
   async function ladeAdresse(aId) {
     if (aId === null || aId === undefined) { return null; }
     var res = await client
-      .from("Adresse")
+      .from("Kundenadresse")
       .select("strasse, hausnummer, tuernummer, plz, ort")
       .eq("a_id", aId)
       .maybeSingle();

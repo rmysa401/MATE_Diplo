@@ -1,0 +1,109 @@
+.feedback-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 35, 70, 0.52);
+}
+
+.feedback-box {
+  width: 100%;
+  max-width: 370px;
+  padding: 22px 20px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #dce6ef;
+  box-shadow: 0 18px 40px rgba(0, 35, 70, 0.22);
+  color: var(--text-dark, #1e293b);
+}
+
+.feedback-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary-red, #b3072c);
+  margin: 0 0 6px;
+}
+
+.feedback-box h3 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+  color: var(--primary-blue, #003770);
+}
+
+.feedback-kurs {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted, #4b5563);
+}
+
+/* Wie im Quiz: freie Sterne ohne Kasten */
+.feedback-box .sterne-reihe {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.feedback-box .stern {
+  min-height: 0;
+  padding: 0 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 38px;
+  line-height: 1.1;
+  color: #cbd8e4;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.feedback-box .stern:hover {
+  transform: scale(1.12);
+}
+
+.feedback-box .stern.an {
+  color: #ffbb3d;
+}
+
+.sterne-wert {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted, #4b5563);
+  margin: 0 0 12px;
+}
+
+.feedback-text {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px;
+  border: 2px solid #e3eaf1;
+  border-radius: 12px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+
+.feedback-fehler {
+  font-size: 0.82rem;
+  color: var(--primary-red, #b3072c);
+  margin: 0 0 10px;
+}
+
+.feedback-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.feedback-buttons .btn {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
